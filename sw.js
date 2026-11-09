@@ -1,6 +1,6 @@
 // Service worker: simple versioned cache-first strategy.
 // Bump CACHE_VERSION whenever you ship new files so clients pick them up.
-const CACHE_VERSION = 'v16';
+const CACHE_VERSION = 'v17';
 const CACHE_NAME = `kids-games-${CACHE_VERSION}`;
 
 const PRECACHE_URLS = [
@@ -42,6 +42,17 @@ const PRECACHE_URLS = [
   './games/space-invaders/index.html',
   './games/space-invaders/space-invaders.css',
   './games/space-invaders/space-invaders.js',
+  './games/school-run-2/',
+  './games/school-run-2/index.html',
+  './games/school-run-2/school-run-2.css',
+  './games/school-run-2/school-run-2.js',
+  './games/school-run-2/game.js',
+  './games/school-run-2/render.js',
+  './games/school-run-2/levels.js',
+  './games/school-run-2/art-things.js',
+  './games/school-run-2/art-world.js',
+  './games/school-run-2/audio.js',
+  './games/school-run-2/input.js',
   './games/platformer/',
   './games/platformer/index.html',
   './games/platformer/platformer.css',

@@ -252,6 +252,34 @@ body {
 
 /* School Run icon — a running figure on grass. */
 .tile--school-run,
+.tile--sr2 {
+  background: linear-gradient(180deg, #4fb8ff 62%, #c98d5e 62%);
+}
+
+.tile__art--sr2 {
+  position: relative;
+}
+
+.sr2-star {
+  width: 62%;
+  aspect-ratio: 1;
+  background: #ffd23c;
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.sr2-two {
+  position: absolute;
+  right: 12%;
+  bottom: 10%;
+  padding: 0 0.3em;
+  border-radius: 8px;
+  background: #e3342f;
+  color: #fff;
+  font-weight: 900;
+  font-size: 1.5rem;
+  transform: rotate(8deg);
+}
+
 .tile--platformer {
   background: linear-gradient(180deg, #87CEEB 60%, #5a9e4b 60%);
 }

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#4fb8ff" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Games" />
+    <title>School Run 2 · Games</title>
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="../../icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="../../icons/icon-192.png" />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="school-run-2.css" />
+  </head>
+  <body class="sr2-body">
+    <div id="sr2" class="sr2">
+      <canvas id="sr2-canvas" class="sr2-canvas" aria-label="School Run 2 game"></canvas>
+
+      <div class="sr2-pads" id="sr2-pads" hidden aria-hidden="true">
+        <div class="sr2-pad sr2-pad--left" data-zone="left">◀</div>
+        <div class="sr2-pad sr2-pad--right" data-zone="right">▶</div>
+        <div class="sr2-pad sr2-pad--action" data-zone="action"><canvas id="sr2-action" width="96" height="96"></canvas></div>
+        <div class="sr2-pad sr2-pad--jump" data-zone="jump">▲</div>
+      </div>
+
+      <div class="sr2-ui sr2-topbar">
+        <button type="button" class="sr2-btn" id="sr2-pause" aria-label="Pause" hidden>❚❚</button>
+        <button type="button" class="sr2-btn" id="sr2-mute" aria-label="Sound on or off">🔊</button>
+      </div>
+
+      <div class="sr2-overlay" id="sr2-title">
+        <a class="sr2-back" href="../../" aria-label="Back to games">←</a>
+        <h1 class="sr2-logo">School Run <span>2</span></h1>
+        <p class="sr2-sub">Who is going to school?</p>
+        <div class="sr2-cards">
+          <button type="button" class="sr2-card sr2-card--seb" data-who="seb">
+            <canvas class="sr2-portrait" data-portrait="seb"></canvas>
+            <span class="sr2-card__name">Seb</span>
+            <span class="sr2-card__school">to Clifton High</span>
+            <span class="sr2-card__skill">Lego builder</span>
+            <span class="sr2-card__best" data-best="seb"></span>
+          </button>
+          <button type="button" class="sr2-card sr2-card--isla" data-who="isla">
+            <canvas class="sr2-portrait" data-portrait="isla"></canvas>
+            <span class="sr2-card__name">Isla</span>
+            <span class="sr2-card__school">to BGS</span>
+            <span class="sr2-card__skill">Hockey star and climber</span>
+            <span class="sr2-card__best" data-best="isla"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sr2-overlay" id="sr2-pausebox" hidden>
+        <h2 class="sr2-h2">Paused</h2>
+        <div class="sr2-row">
+          <button type="button" class="sr2-big" id="sr2-resume">▶ Carry on</button>
+          <button type="button" class="sr2-big sr2-big--quiet" id="sr2-quit">Home</button>
+        </div>
+      </div>
+
+      <div class="sr2-overlay sr2-overlay--clear" id="sr2-clear" hidden>
+        <h2 class="sr2-h2" id="sr2-clear-title"></h2>
+        <p class="sr2-stats" id="sr2-clear-stats"></p>
+        <p class="sr2-next" id="sr2-clear-next"></p>
+        <button type="button" class="sr2-big" id="sr2-continue">Keep going ▶</button>
+      </div>
+
+      <div class="sr2-overlay sr2-overlay--clear" id="sr2-win" hidden>
+        <h2 class="sr2-h2" id="sr2-win-title"></h2>
+        <p class="sr2-rating" id="sr2-win-rating"></p>
+        <p class="sr2-stats" id="sr2-win-stats"></p>
+        <div class="sr2-row">
+          <button type="button" class="sr2-big" id="sr2-again">Play again</button>
+          <button type="button" class="sr2-big sr2-big--quiet" id="sr2-home">Swap kid</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="school-run-2.js"></script>
+  </body>
+</html>

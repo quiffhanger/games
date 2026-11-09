@@ -1,0 +1,261 @@
+/* School Run 2. The stage is always landscape: on an upright phone the
+   script rotates .sr2 a quarter turn, so everything here is laid out in
+   "game space" and uses the --sa* variables for the notch. */
+
+.sr2-body {
+  padding: 0;
+  overflow: hidden;
+  position: fixed;
+  inset: 0;
+  background: #1a2350;
+}
+
+.sr2 {
+  --sat: env(safe-area-inset-top, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --pad-l: var(--sal);
+  --pad-r: var(--sar);
+  --pad-b: var(--sab);
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+  overflow: hidden;
+  touch-action: none;
+  font-family: "Trebuchet MS", "Avenir Next", system-ui, sans-serif;
+}
+
+.sr2--rotated {
+  --pad-l: var(--sat);
+  --pad-r: var(--sab);
+  --pad-b: var(--sal);
+}
+
+.sr2-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* -------- Touch pads (pictures only: input.js owns the hit zones) -------- */
+
+.sr2-pads[hidden],
+.sr2-overlay[hidden],
+.sr2-btn[hidden] {
+  display: none;
+}
+
+.sr2-pad {
+  position: absolute;
+  bottom: 22px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 34px;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(20, 24, 50, 0.34);
+  border: 3px solid rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+  transition: transform 0.06s, background 0.06s;
+}
+
+.sr2-pad.is-down {
+  transform: scale(0.9);
+  background: rgba(255, 210, 60, 0.6);
+}
+
+.sr2-pad--left { left: max(14px, calc(9.5% - 40px)); }
+.sr2-pad--right { left: calc(19% + 22px); }
+
+.sr2-pad--jump {
+  right: 24px;
+  width: 104px;
+  height: 104px;
+  font-size: 46px;
+  background: rgba(60, 190, 110, 0.5);
+}
+
+/* Centre sits at (width - 196, height - 62) to match input.js. */
+.sr2-pad--action {
+  right: 148px;
+  bottom: 14px;
+  width: 96px;
+  height: 96px;
+  background: rgba(255, 120, 60, 0.5);
+}
+
+.sr2-pad--action canvas {
+  width: 64px;
+  height: 64px;
+}
+
+/* -------- Small buttons -------- */
+
+.sr2-topbar {
+  position: absolute;
+  top: 8px;
+  left: calc(10px + var(--pad-l));
+  right: calc(10px + var(--pad-r));
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row;
+  pointer-events: none;
+}
+
+.sr2-btn {
+  pointer-events: auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  background: rgba(20, 24, 50, 0.5);
+  color: #fff;
+  font-size: 18px;
+  padding: 0;
+  margin-left: auto;
+}
+
+.sr2-btn:first-child { margin-left: 0; }
+.sr2-btn[hidden] + .sr2-btn { margin-left: auto; }
+
+/* -------- Overlays -------- */
+
+.sr2-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px calc(16px + var(--pad-r)) 10px calc(16px + var(--pad-l));
+  text-align: center;
+  background: rgba(16, 22, 60, 0.5);
+  color: #fff;
+}
+
+.sr2-overlay--clear {
+  background: rgba(16, 22, 60, 0.3);
+  justify-content: flex-start;
+  padding-top: 56px;
+}
+
+.sr2-back {
+  position: absolute;
+  top: 8px;
+  left: calc(10px + var(--pad-l));
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 24px;
+  text-decoration: none;
+  background: rgba(20, 24, 50, 0.5);
+  border: 2px solid rgba(255, 255, 255, 0.7);
+}
+
+.sr2-logo {
+  margin: 0;
+  font-size: clamp(30px, 6.5vmax, 54px);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  color: #ffd23c;
+  text-shadow: 0 3px 0 #c9442b, 0 6px 0 rgba(0, 0, 0, 0.3);
+}
+
+.sr2-logo span {
+  display: inline-block;
+  color: #fff;
+  background: #e3342f;
+  border-radius: 12px;
+  padding: 0 0.22em;
+  transform: rotate(6deg);
+  text-shadow: none;
+}
+
+.sr2-sub {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.sr2-cards {
+  display: flex;
+  gap: 18px;
+  margin-top: 4px;
+}
+
+.sr2-card {
+  width: min(210px, 36vmax);
+  padding: 8px 10px 10px;
+  border-radius: 20px;
+  border: 4px solid #fff;
+  color: #fff;
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.3);
+}
+
+.sr2-card:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3); }
+.sr2-card--seb { background: linear-gradient(#3f9b56, #2f7a43); }
+.sr2-card--isla { background: linear-gradient(#3558b8, #24408f); }
+
+.sr2-portrait { width: 120px; height: 110px; }
+.sr2-card__name { font-size: 26px; font-weight: 900; line-height: 1.05; }
+.sr2-card__school { font-size: 16px; font-weight: 800; color: #ffe37a; }
+.sr2-card__skill { font-size: 13px; opacity: 0.92; }
+.sr2-card__best { font-size: 12px; min-height: 15px; opacity: 0.9; }
+
+.sr2-h2 {
+  margin: 0;
+  font-size: clamp(26px, 5.2vmax, 42px);
+  font-weight: 900;
+  color: #ffd23c;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+}
+
+.sr2-stats,
+.sr2-next,
+.sr2-rating {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+.sr2-rating { font-size: 21px; }
+.sr2-next { color: #c9f2ff; }
+
+.sr2-row {
+  display: flex;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.sr2-big {
+  margin-top: 8px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: 4px solid #fff;
+  background: #35b85f;
+  color: #fff;
+  font: inherit;
+  font-size: 22px;
+  font-weight: 900;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.3);
+}
+
+.sr2-big--quiet { background: #51609c; }
+.sr2-big:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3); }
