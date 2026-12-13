@@ -65,7 +65,7 @@ const both = (d) => `${d} ${mirrorX(d)}`;
 
 // One heart-shaped leaf pointing up from the centre; four of them, turned
 // 45 degrees, make the clover with the stem dropping between two leaves.
-const cloverLeaf = 'M50 50 C 41 46, 31 37, 32 27 C 33 17, 46 16, 50 27 C 54 16, 67 17, 68 27 C 69 37, 59 46, 50 50';
+const cloverLeaf = 'M50 50 C 43 46, 36 38, 37 29 C 38 20, 47 19, 50 28 C 53 19, 62 20, 63 29 C 64 38, 57 46, 50 50';
 const cloverLeaves = (dy) =>
   [45, 135, 225, 315].map((a) => mapPts(rotate(cloverLeaf, a, 50, 50), (x, y) => [x, y + dy]));
 
