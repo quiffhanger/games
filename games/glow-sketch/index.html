@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#000000" />
+    <title>Glow Sketch</title>
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="icon" href="../../icons/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="../../icons/icon-192.png" />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="./glow-sketch.css" />
+  </head>
+  <body class="gs-body">
+    <header class="gs-top">
+      <a class="gs-btn" href="../../" aria-label="Back to games">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
+      </a>
+      <button class="gs-btn" id="btn-gallery" type="button" aria-label="My pictures">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="2" /><path d="M21 16l-5-5-9 9" /></svg>
+      </button>
+      <button class="gs-btn" id="btn-replay" type="button" aria-label="Watch it again">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M10 8.5v7l6-3.5z" /></svg>
+      </button>
+      <span class="gs-top__spacer"></span>
+      <button class="gs-btn" id="btn-new" type="button" aria-label="New picture">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" /></svg>
+      </button>
+      <button class="gs-btn" id="btn-undo" type="button" aria-label="Undo" disabled>
+        <svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5" /><path d="M4 9h10a6 6 0 010 12h-3" /></svg>
+      </button>
+      <button class="gs-btn" id="btn-redo" type="button" aria-label="Redo" disabled>
+        <svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5" /><path d="M20 9H10a6 6 0 000 12h3" /></svg>
+      </button>
+      <button class="gs-btn" id="btn-save" type="button" aria-label="Save">
+        <svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z" /><path d="M8 3v5h7V3" /><rect x="8" y="13" width="8" height="6" /></svg>
+      </button>
+    </header>
+
+    <main class="gs-stage" id="stage">
+      <div class="gs-paper" id="paper">
+        <canvas class="gs-layer gs-layer--photo" id="photo"></canvas>
+        <canvas class="gs-layer" id="ink"></canvas>
+        <canvas class="gs-layer" id="live"></canvas>
+        <canvas class="gs-layer" id="guide"></canvas>
+        <canvas class="gs-layer" id="replay" hidden></canvas>
+      </div>
+
+      <div class="gs-guidebar" id="guidebar" hidden>
+        <button class="gs-pill-btn" id="guide-prev" type="button" aria-label="Previous step">&#9664;</button>
+        <span class="gs-guidebar__label" id="guide-label">Step 1 of 4</span>
+        <button class="gs-pill-btn" id="guide-next" type="button" aria-label="Next step">&#9654;</button>
+        <button class="gs-pill-btn" id="guide-fade" type="button" aria-label="Fade photo">&#9680;</button>
+        <button class="gs-pill-btn" id="guide-close" type="button" aria-label="Hide guide">&#10005;</button>
+      </div>
+
+      <div class="gs-replay-hint" id="replay-hint" hidden>Tap to stop</div>
+
+      <svg class="gs-pen" id="pen" viewBox="0 0 60 200" aria-hidden="true">
+        <path class="gs-pen__tip" d="M22 4 C 26 0, 34 0, 38 4 L 44 34 L 16 34 Z" />
+        <rect x="12" y="32" width="36" height="14" rx="3" fill="#bfc4cc" />
+        <rect x="8" y="44" width="44" height="18" rx="4" fill="#e6e9ee" />
+        <rect x="6" y="60" width="48" height="140" rx="8" fill="#f4f6f8" />
+        <rect x="6" y="60" width="12" height="140" rx="6" fill="#ffffff" opacity="0.6" />
+        <rect class="gs-pen__band" x="6" y="150" width="48" height="50" rx="8" />
+      </svg>
+
+      <div class="gs-toast" id="toast" hidden></div>
+    </main>
+
+    <footer class="gs-dock">
+      <button class="gs-dock__btn" id="btn-colour" type="button" aria-label="Colours">
+        <span class="gs-swatch gs-swatch--current" id="current-swatch"></span>
+        <span class="gs-dock__label">Colour</span>
+      </button>
+      <button class="gs-dock__btn" id="btn-brush" type="button" aria-label="Brushes">
+        <canvas class="gs-dock__preview" id="brush-icon" width="96" height="96"></canvas>
+        <span class="gs-dock__label" id="brush-name">Neon</span>
+      </button>
+      <button class="gs-dock__btn" id="btn-sticker" type="button" aria-label="Stickers">
+        <svg class="gs-dock__icon" viewBox="0 0 100 100"><path id="sticker-icon" d="" /></svg>
+        <span class="gs-dock__label">Stickers</span>
+      </button>
+      <button class="gs-dock__btn" id="btn-mirror" type="button" aria-label="Mirror">
+        <svg class="gs-dock__icon" viewBox="0 0 24 24"><path d="M12 3v18" stroke-dasharray="2 2" /><path d="M9 7L4 12l5 5zM15 7l5 5-5 5z" /></svg>
+        <span class="gs-dock__label" id="mirror-name">Mirror</span>
+      </button>
+      <button class="gs-dock__btn" id="btn-eraser" type="button" aria-label="Rubber" aria-pressed="false">
+        <svg class="gs-dock__icon" viewBox="0 0 24 24"><path d="M20 20H8l-5-5 10-10 8 8-6 7" /><path d="M7 11l7 7" /></svg>
+        <span class="gs-dock__label">Rubber</span>
+      </button>
+      <button class="gs-dock__btn" id="btn-learn" type="button" aria-label="Learn to draw">
+        <svg class="gs-dock__icon" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z" stroke-dasharray="3 2" /></svg>
+        <span class="gs-dock__label">Trace</span>
+      </button>
+    </footer>
+
+    <!-- Colours -->
+    <div class="gs-sheet" id="sheet-colour" hidden>
+      <div class="gs-sheet__panel gs-sheet__panel--colours">
+        <div class="gs-colours" id="colours"></div>
+        <div class="gs-row">
+          <label class="gs-chip gs-chip--picker">
+            <input type="color" id="custom-colour" value="#ff4fd8" />
+            <span>Any colour…</span>
+          </label>
+        </div>
+        <h2 class="gs-sheet__title">Paper</h2>
+        <div class="gs-bgs" id="backgrounds"></div>
+      </div>
+    </div>
+
+    <!-- Brushes -->
+    <div class="gs-sheet" id="sheet-brush" hidden>
+      <div class="gs-sheet__panel">
+        <h2 class="gs-sheet__title">Brushes</h2>
+        <div class="gs-grid gs-grid--brushes" id="brushes"></div>
+        <label class="gs-slider">
+          <span>Size</span>
+          <input type="range" id="size" min="2" max="40" step="1" />
+          <span class="gs-slider__dot" id="size-dot"></span>
+        </label>
+        <label class="gs-slider" id="glow-row">
+          <span>Glow</span>
+          <input type="range" id="glow" min="0" max="150" step="5" />
+          <span class="gs-slider__val" id="glow-val"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Stickers -->
+    <div class="gs-sheet" id="sheet-sticker" hidden>
+      <div class="gs-sheet__panel">
+        <h2 class="gs-sheet__title">Stickers <small>tap or drag to stamp</small></h2>
+        <div class="gs-grid gs-grid--stickers" id="stickers"></div>
+        <label class="gs-slider">
+          <span>Size</span>
+          <input type="range" id="sticker-size" min="30" max="220" step="5" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Mirror -->
+    <div class="gs-sheet" id="sheet-mirror" hidden>
+      <div class="gs-sheet__panel">
+        <h2 class="gs-sheet__title">Mirror magic</h2>
+        <div class="gs-grid gs-grid--mirror" id="mirrors"></div>
+      </div>
+    </div>
+
+    <!-- Learn / trace -->
+    <div class="gs-sheet" id="sheet-learn" hidden>
+      <div class="gs-sheet__panel gs-sheet__panel--tall">
+        <h2 class="gs-sheet__title">Learn to draw <small>trace the dotted lines</small></h2>
+        <div class="gs-grid gs-grid--pictures" id="pictures"></div>
+        <h2 class="gs-sheet__title">Write a word</h2>
+        <form class="gs-row" id="word-form">
+          <input class="gs-input" id="word" type="text" maxlength="14" placeholder="Seb" autocomplete="off" />
+          <button class="gs-chip" type="submit">Trace it</button>
+        </form>
+        <h2 class="gs-sheet__title">Trace a photo</h2>
+        <div class="gs-row">
+          <label class="gs-chip">
+            <input type="file" id="photo-file" accept="image/*" hidden />
+            <span>Choose a photo…</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gallery -->
+    <div class="gs-sheet gs-sheet--full" id="sheet-gallery" hidden>
+      <div class="gs-sheet__panel gs-sheet__panel--full">
+        <div class="gs-gallery__head">
+          <h2 class="gs-sheet__title">My pictures</h2>
+          <button class="gs-pill-btn" id="gallery-close" type="button" aria-label="Close">&#10005;</button>
+        </div>
+        <div class="gs-gallery" id="gallery"></div>
+        <p class="gs-gallery__empty" id="gallery-empty" hidden>No pictures yet. Tap save to keep one here.</p>
+      </div>
+    </div>
+
+    <!-- Dialog (new picture, gallery item, saved) -->
+    <div class="pac-win gs-dialog" id="dialog" hidden>
+      <div class="pac-win__card gs-dialog__card">
+        <img class="gs-dialog__img" id="dialog-img" alt="" hidden />
+        <div class="pac-win__title" id="dialog-title"></div>
+        <div class="gs-dialog__btns" id="dialog-btns"></div>
+      </div>
+    </div>
+
+    <script type="module" src="./glow-sketch.js"></script>
+  </body>
+</html>

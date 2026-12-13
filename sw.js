@@ -1,6 +1,6 @@
 // Service worker: simple versioned cache-first strategy.
 // Bump CACHE_VERSION whenever you ship new files so clients pick them up.
-const CACHE_VERSION = 'v18';
+const CACHE_VERSION = 'v19';
 const CACHE_NAME = `kids-games-${CACHE_VERSION}`;
 
 const PRECACHE_URLS = [
@@ -70,6 +70,13 @@ const PRECACHE_URLS = [
   './games/jet/index.html',
   './games/jet/jet.css',
   './games/jet/jet.js',
+  './games/glow-sketch/',
+  './games/glow-sketch/index.html',
+  './games/glow-sketch/glow-sketch.css',
+  './games/glow-sketch/glow-sketch.js',
+  './games/glow-sketch/render.js',
+  './games/glow-sketch/shapes.js',
+  './games/glow-sketch/store.js',
 ];
 
 self.addEventListener('install', (event) => {
